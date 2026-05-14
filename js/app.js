@@ -26,6 +26,7 @@ const verdictText = document.querySelector("#verdictText");
 const favorGrid = document.querySelector("#favorGrid");
 const overallChart = document.querySelector("#overallChart");
 const positionCharts = document.querySelector("#positionCharts");
+const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
 difficultyCards.forEach((card) => {
   card.addEventListener("click", () => {
@@ -90,7 +91,8 @@ function renderGrid() {
     input.autocomplete = "off";
     input.spellcheck = false;
     input.maxLength = state.digits;
-    input.disabled = index !== 0;
+    input.readOnly = index !== 0;
+    input.tabIndex = index === 0 ? 0 : -1;
     input.setAttribute("aria-label", `第 ${index + 1} 个输入格`);
 
     input.addEventListener("beforeinput", keepDigitsOnly);
@@ -190,7 +192,8 @@ function updateCellStates() {
 
     shell.classList.toggle("done", isDone);
     shell.classList.toggle("current", isCurrent);
-    input.disabled = !isCurrent;
+    input.readOnly = !isCurrent;
+    input.tabIndex = isCurrent ? 0 : -1;
 
     if (isDone) {
       input.value = "";
@@ -213,14 +216,16 @@ function focusCurrentCell(shouldScroll) {
     return;
   }
 
-  if (shouldScroll) {
-    shell.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-  }
+  input.readOnly = false;
+  input.focus({ preventScroll: true });
 
-  requestAnimationFrame(() => {
-    input.disabled = false;
-    input.focus({ preventScroll: true });
-  });
+  if (shouldScroll) {
+    shell.scrollIntoView({
+      behavior: isCoarsePointer ? "auto" : "smooth",
+      block: "center",
+      inline: "nearest"
+    });
+  }
 }
 
 function getCurrentShell() {
