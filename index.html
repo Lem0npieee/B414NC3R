@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数字端水大师 | B414NC3R</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <canvas id="matrixRain" aria-hidden="true"></canvas>
+    <div class="sky" aria-hidden="true">
+      <span class="pixel p1"></span>
+      <span class="pixel p2"></span>
+      <span class="pixel p3"></span>
+      <span class="pixel p4"></span>
+      <span class="pixel p5"></span>
+      <span class="pixel p6"></span>
+    </div>
+
+    <main class="app-shell">
+      <section class="hero-band" id="introView">
+        <div class="hero-copy">
+          <p class="eyebrow">数字端水大师</p>
+          <h1>B414NC3R</h1>
+          <p class="subtitle">选一个难度，连续输入 100 组数字。每一位上的 0-9 越接近平均，分数越高。</p>
+        </div>
+
+        <div class="pixel-panel setup-panel">
+          <div class="panel-title">选择难度</div>
+          <div class="difficulty-grid" role="radiogroup" aria-label="测试难度">
+            <button class="difficulty-card active" type="button" data-digits="1" role="radio" aria-checked="true">
+              <span class="difficulty-name">一位</span>
+              <span class="difficulty-code">0-9</span>
+            </button>
+            <button class="difficulty-card" type="button" data-digits="2" role="radio" aria-checked="false">
+              <span class="difficulty-name">两位</span>
+              <span class="difficulty-code">00-99</span>
+            </button>
+            <button class="difficulty-card" type="button" data-digits="3" role="radio" aria-checked="false">
+              <span class="difficulty-name">三位</span>
+              <span class="difficulty-code">000-999</span>
+            </button>
+          </div>
+
+          <button class="pixel-button start-button" type="button" id="startButton">
+            <span>开始测试</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="test-view hidden" id="testView" aria-live="polite">
+        <div class="status-bar">
+          <div>
+            <p class="eyebrow">INPUT STAGE</p>
+            <h2 id="modeTitle">一位数字</h2>
+          </div>
+          <div class="counter">
+            <span id="currentCount">1</span><span>/100</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill"></div>
+        </div>
+
+        <div class="message-line" id="messageLine">输入当前格，按 Enter / 换行收集。</div>
+
+        <div class="grid-wrap" id="gridWrap">
+          <div class="number-grid" id="numberGrid" aria-label="100 个数字输入格"></div>
+        </div>
+
+        <div class="test-actions">
+          <button class="pixel-button small-button ghost-button" type="button" id="restartButton">重来</button>
+        </div>
+      </section>
+
+      <section class="result-view hidden" id="resultView">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">RESULT SCREEN</p>
+            <h2>端平指数 <span id="scoreText">--</span></h2>
+          </div>
+          <div class="rank-badge" id="rankBadge">--</div>
+        </div>
+
+        <div class="verdict-strip">
+          <div class="pixel-cup" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p id="verdictText">正在结算...</p>
+        </div>
+
+        <div class="result-layout">
+          <div class="pixel-panel summary-panel">
+            <div class="panel-title">数字偏好</div>
+            <div class="favor-grid" id="favorGrid"></div>
+          </div>
+
+          <div class="pixel-panel chart-panel">
+            <div class="panel-title">总览分布</div>
+            <div class="chart" id="overallChart"></div>
+          </div>
+        </div>
+
+        <div class="position-charts" id="positionCharts"></div>
+
+        <div class="result-actions">
+          <button class="pixel-button" type="button" id="againButton">再测一次</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
